@@ -6,13 +6,14 @@ package:
   version: {{ version }}
 
 source:
-  # ASP: NeoGeographyToolkit/TheiaSfM pinned to the MultiView submodule SHA.
-  url: https://github.com/NeoGeographyToolkit/TheiaSfM/archive/1477732a1beee54b82f48b9d851d1471ad775f9b.tar.gz
-  sha256: d5a8383b6aba4814f2db832b52e9d599b411873067efded8da1adea3dd4d9ef5
+  # ASP 3.8.0: NeoGeographyToolkit/TheiaSfM master (2026-10-22: robust intensity
+  # normalization, EXIF reader on OpenCV, AKAZE scaling, native-depth TIFF reads).
+  url: https://github.com/NeoGeographyToolkit/TheiaSfM/archive/3a87363e18bea4571d6fbba54c15c81936428c98.tar.gz
+  sha256: c07b0e67fa26d29ce519a114a376001c327470eac1eba8153cd273b9d1ae380a
 
 build:
-  number: 3
-  string: asp_3_{{ target_platform | replace("-", "_") }}      # ASP channel marker; bump to re-spin (append-only)
+  number: 0
+  string: ngt3.8.0_{{ target_platform | replace("-", "_") }}_{{ PKG_BUILDNUM }}
   skip: true  # [win]
 
 requirements:
@@ -23,9 +24,9 @@ requirements:
     - cmake
     - make
   host:
-    - eigen >=3,<4
-    - gflags
-    - glog
+    - eigen 3.4.0
+    - gflags 2.2.2
+    - glog 0.7.1
     # ceres MUST be the SuiteSparse variant (TheiaSfM: find_package(Ceres
     # REQUIRED SuiteSparse)). Pin the exact per-platform build hash, else the
     # solver silently picks a non-SuiteSparse (cpulgpl) ceres -> link/runtime
@@ -34,8 +35,8 @@ requirements:
     - ceres-solver 2.2.0 haa0d064_2  # [osx and x86_64]
     - ceres-solver 2.2.0 h30ec75d_2  # [linux and not aarch64]
     - ceres-solver 2.2.0 hae81a69_2  # [aarch64]
-    - suitesparse <7.7.0
-    - rocksdb <10        # [linux]
+    - suitesparse 5.10.1
+    - rocksdb 9.11.2  # [linux]
     - rocksdb 10.10.1    # [osx]
     - rapidjson
     # Pin libopencv + libprotobuf to the asp_deps/ISIS stack. The latest
@@ -43,25 +44,25 @@ requirements:
     # double-conversion), which conflicts with asp_deps (libprotobuf 6.31.1,
     # libabseil 20250512) at install. Pinning libprotobuf 6.31.1 forces the
     # compatible opencv build.
-    - libopencv 4.12.*
+    - libopencv =4.12.0=ngt3.8.0_*
     - libprotobuf 6.31.1
-    - flann
-    - tbb       # ceres cmake config requires TBB::tbb target
-    - vlfeat    # external SIFT (theia includes vl/sift.h, links -lvl)
+    - flann 1.9.2
+    - tbb 2023.2.0       # ceres cmake config requires TBB::tbb target
+    - vlfeat 0.9.21    # external SIFT (theia includes vl/sift.h, links -lvl)
   run:
-    - gflags
-    - glog
+    - gflags 2.2.2
+    - glog 0.7.1
     - ceres-solver 2.2.0 h036b7f2_2  # [osx and arm64]
     - ceres-solver 2.2.0 haa0d064_2  # [osx and x86_64]
     - ceres-solver 2.2.0 h30ec75d_2  # [linux and not aarch64]
     - ceres-solver 2.2.0 hae81a69_2  # [aarch64]
-    - suitesparse <7.7.0
-    - rocksdb <10        # [linux]
+    - suitesparse 5.10.1
+    - rocksdb 9.11.2  # [linux]
     - rocksdb 10.10.1    # [osx]
-    - libopencv 4.12.*
-    - flann
+    - libopencv =4.12.0=ngt3.8.0_*
+    - flann 1.9.2
     - rapidjson
-    - vlfeat
+    - vlfeat 0.9.21
 
 test:
   commands:
