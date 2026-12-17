@@ -7,12 +7,13 @@ package:
 
 source:
   # ASP 3.8.0: NeoGeographyToolkit/TheiaSfM master (2026-10-22: robust intensity
-  # normalization, EXIF reader on OpenCV, AKAZE scaling, native-depth TIFF reads).
-  url: https://github.com/NeoGeographyToolkit/TheiaSfM/archive/3a87363e18bea4571d6fbba54c15c81936428c98.tar.gz
-  sha256: c07b0e67fa26d29ce519a114a376001c327470eac1eba8153cd273b9d1ae380a
+  # normalization, EXIF reader on OpenCV, AKAZE scaling, native-depth TIFF reads),
+  # 2026-12-16: fixed default RNG seed, so single-threaded SfM is reproducible.
+  url: https://github.com/NeoGeographyToolkit/TheiaSfM/archive/188a3e8575ae1b76410b447f54fa3b0f15729f4a.tar.gz
+  sha256: 59578fb84fca61494c968968b5268c5e9b00a2d9e58443843d3a1404a378f028
 
 build:
-  number: 0
+  number: 1
   string: ngt3.8.0_{{ target_platform | replace("-", "_") }}_{{ PKG_BUILDNUM }}
   skip: true  # [win]
 
